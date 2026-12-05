@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roy Manalu | Registrasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 text-gray-800">
+
+    <header class="sticky top-0 z-10 bg-white shadow">
+        <nav class="mx-auto flex max-w-5xl flex-wrap items-center justify-between px-6 py-4" aria-label="Navigasi utama">
+            <a href="index.html" class="text-xl font-bold text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Roy Manalu</a>
+            <button id="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false"
+                    class="rounded p-2 text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400 md:hidden">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <ul id="menu" class="hidden w-full flex-col gap-2 pt-4 text-gray-700 md:flex md:w-auto md:flex-row md:gap-6 md:pt-0">
+                <li><a href="index.html" class="transition hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Beranda</a></li>
+                <li><a href="about.html" class="transition hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Tentang</a></li>
+                <li><a href="portfolio.html" class="transition hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Portofolio</a></li>
+                <li><a href="grade.html" class="transition hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Nilai</a></li>
+                <li><a href="registration.html" class="font-semibold text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Registrasi</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="mx-auto w-full max-w-xl flex-1 px-6 py-12">
+        <h1 class="text-3xl font-bold text-gray-900">Formulir Pendaftaran</h1>
+        <p class="mt-2 text-gray-600">Gunakan data fiktif untuk mencoba formulir ini.</p>
+
+        <form id="reg-form" novalidate class="mt-8 grid gap-4 rounded-xl bg-white p-6 shadow sm:grid-cols-2">
+            <div>
+                <label for="firstName" class="block text-sm font-medium">Nama Depan</label>
+                <input id="firstName" type="text" placeholder="Nama depan"
+                       class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                <p id="firstName-error" class="mt-1 hidden text-xs text-red-600"></p>
+            </div>
+            <div>
+                <label for="lastName" class="block text-sm font-medium">Nama Belakang</label>
+                <input id="lastName" type="text" placeholder="Nama belakang"
+                       class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                <p id="lastName-error" class="mt-1 hidden text-xs text-red-600"></p>
+            </div>
+            <div>
+                <label for="nim" class="block text-sm font-medium">NIM</label>
+                <input id="nim" type="text" inputmode="numeric" placeholder="Contoh: 2582016"
+                       class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                <p id="nim-error" class="mt-1 hidden text-xs text-red-600"></p>
+            </div>
+            <div>
+                <label for="phone" class="block text-sm font-medium">Nomor Telepon</label>
+                <input id="phone" type="text" inputmode="numeric" placeholder="Contoh: 081234567890"
+                       class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                <p id="phone-error" class="mt-1 hidden text-xs text-red-600"></p>
+            </div>
+            <div class="sm:col-span-2">
+                <label for="email" class="block text-sm font-medium">Email</label>
+                <input id="email" type="text" placeholder="2582016@unai.edu"
+                       class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                <p id="email-error" class="mt-1 hidden text-xs text-red-600"></p>
+            </div>
+            <div class="sm:col-span-2">
+                <label for="password" class="block text-sm font-medium">Kata Sandi</label>
+                <input id="password" type="password" placeholder="8-16 karakter"
+                       class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                <p id="password-error" class="mt-1 hidden text-xs text-red-600"></p>
+            </div>
+            <div class="sm:col-span-2">
+                <button type="submit"
+                        class="w-full rounded-lg bg-blue-600 px-6 py-2 font-semibold text-white shadow transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2">Kirim</button>
+            </div>
+        </form>
+    </main>
+
+    <footer class="bg-gray-900 py-6 text-center text-sm text-gray-300">
+        <p>&copy; 2026 Roy Sion Saputra Manalu. Pemrograman Web I &ndash; Proyek Akhir.</p>
+    </footer>
+
+    <script src="assets/js/menu.js"></script>
+    <script>
+        const aturan = {
+            firstName: (v) => {
+                if (v === '') return 'Nama depan wajib diisi.';
+                if (v.length > 40) return 'Nama depan maksimal 40 karakter.';
+                return '';
+            },
+            lastName: (v) => {
+                if (v === '') return 'Nama belakang wajib diisi.';
+                if (v.length > 40) return 'Nama belakang maksimal 40 karakter.';
+                return '';
+            },
+            nim: (v) => {
+                if (v === '') return 'NIM wajib diisi.';
+                if (!/^\d+$/.test(v)) return 'NIM hanya boleh berisi angka.';
+                if (v.length > 7) return 'NIM maksimal 7 digit.';
+                return '';
+            },
+            phone: (v) => {
+                if (v === '') return 'Nomor telepon wajib diisi.';
+                if (!/^\d+$/.test(v)) return 'Nomor telepon hanya boleh berisi angka.';
+                if (v.length > 15) return 'Nomor telepon maksimal 15 digit.';
+                return '';
+            },
+            email: (v) => {
+                if (v === '') return 'Email wajib diisi.';
+                if (!/^[A-Za-z0-9.]+@unai\.edu$/.test(v)) return 'Gunakan email @unai.edu (bagian depan hanya huruf, angka, dan titik).';
+                return '';
+            },
+            password: (v) => {
+                if (v === '') return 'Kata sandi wajib diisi.';
+                if (/[^A-Za-z0-9]/.test(v)) return 'Kata sandi tidak boleh berisi simbol atau spasi.';
+                if (v.length < 8 || v.length > 16) return 'Kata sandi harus 8-16 karakter.';
+                if (!/[A-Z]/.test(v)) return 'Kata sandi harus memuat minimal satu huruf kapital.';
+                if (!/[a-z]/.test(v)) return 'Kata sandi harus memuat minimal satu huruf kecil.';
+                if (!/[0-9]/.test(v)) return 'Kata sandi harus memuat minimal satu angka.';
+                return '';
+            }
+        };
+
+        const form = document.getElementById('reg-form');
+
+        function tampilkanError(id, pesan) {
+            const input = document.getElementById(id);
+            const error = document.getElementById(id + '-error');
+            if (pesan) {
+                error.textContent = pesan;
+                error.classList.remove('hidden');
+                input.classList.add('border-red-500', 'bg-red-50');
+                input.classList.remove('border-gray-300');
+                input.setAttribute('aria-invalid', 'true');
+            } else {
+                error.textContent = '';
+                error.classList.add('hidden');
+                input.classList.remove('border-red-500', 'bg-red-50');
+                input.classList.add('border-gray-300');
+                input.removeAttribute('aria-invalid');
+            }
+        }
+
+        function validasiField(id) {
+            const input = document.getElementById(id);
+            const nilai = id === 'password' ? input.value : input.value.trim();
+            const pesan = aturan[id](nilai);
+            tampilkanError(id, pesan);
+            return pesan === '';
+        }
+
+        Object.keys(aturan).forEach((id) => {
+            document.getElementById(id).addEventListener('input', () => validasiField(id));
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let semuaValid = true;
+            Object.keys(aturan).forEach((id) => {
+                if (!validasiField(id)) semuaValid = false;
+            });
+            if (semuaValid) {
+                alert("Registration Successful!");
+                form.reset();
+            }
+        });
+    </script>
+</body>
+</html>

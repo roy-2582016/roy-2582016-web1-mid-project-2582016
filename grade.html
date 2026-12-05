@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roy Manalu | Nilai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 text-gray-800">
+
+    <header class="sticky top-0 z-10 bg-white shadow">
+        <nav class="mx-auto flex max-w-5xl flex-wrap items-center justify-between px-6 py-4" aria-label="Navigasi utama">
+            <a href="index.html" class="text-xl font-bold text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Roy Manalu</a>
+            <button id="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false"
+                    class="rounded p-2 text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400 md:hidden">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <ul id="menu" class="hidden w-full flex-col gap-2 pt-4 text-gray-700 md:flex md:w-auto md:flex-row md:gap-6 md:pt-0">
+                <li><a href="index.html" class="transition hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Beranda</a></li>
+                <li><a href="about.html" class="transition hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Tentang</a></li>
+                <li><a href="portfolio.html" class="transition hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Portofolio</a></li>
+                <li><a href="grade.html" class="font-semibold text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Nilai</a></li>
+                <li><a href="registration.html" class="transition hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Registrasi</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="mx-auto w-full max-w-3xl flex-1 px-6 py-12">
+        <h1 class="text-3xl font-bold text-gray-900">Sistem Manajemen Nilai Siswa</h1>
+        <p class="mt-2 text-gray-600">Universitas Advent Indonesia &ndash; masukkan tiga nilai tugas (0&ndash;100) untuk menghitung nilai huruf dan poin nilai.</p>
+
+        <form id="grade-form" novalidate class="mt-8 grid gap-4 rounded-xl bg-white p-6 shadow sm:grid-cols-2">
+            <div class="sm:col-span-2">
+                <label for="nama" class="block text-sm font-medium">Nama Siswa</label>
+                <input id="nama" type="text" value="Roy Sion Saputra Manalu" placeholder="Nama mahasiswa"
+                       class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300">
+            </div>
+            <div class="sm:col-span-2">
+                <label for="nim" class="block text-sm font-medium">Nomor Mahasiswa (NIM)</label>
+                <input id="nim" type="text" inputmode="numeric" value="2582016" placeholder="Contoh: 2582016"
+                       class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300">
+            </div>
+            <div>
+                <label for="t1" class="block text-sm font-medium">Nilai Tugas 1</label>
+                <input id="t1" type="number" min="0" max="100" step="any"
+                       class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300">
+            </div>
+            <div>
+                <label for="t2" class="block text-sm font-medium">Nilai Tugas 2</label>
+                <input id="t2" type="number" min="0" max="100" step="any"
+                       class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300">
+            </div>
+            <div class="sm:col-span-2">
+                <label for="t3" class="block text-sm font-medium">Nilai Tugas 3</label>
+                <input id="t3" type="number" min="0" max="100" step="any"
+                       class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300">
+            </div>
+
+            <p id="feedback" role="alert" class="hidden"></p>
+
+            <div class="flex gap-3 sm:col-span-2">
+                <button type="submit"
+                        class="rounded-lg bg-blue-600 px-6 py-2 font-semibold text-white shadow transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2">Hitung Nilai</button>
+                <button type="button" id="reset-btn"
+                        class="rounded-lg border border-gray-300 px-6 py-2 font-semibold transition hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2">Reset</button>
+            </div>
+        </form>
+
+        <section id="result" class="mt-8 hidden rounded-xl border-l-4 border-blue-600 bg-white p-6 shadow">
+            <h2 class="text-lg font-semibold text-blue-600">Laporan Nilai Siswa</h2>
+            <dl class="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-5">
+                <div><dt class="text-gray-500">Nama</dt><dd id="out-nama" class="font-semibold"></dd></div>
+                <div><dt class="text-gray-500">NIM</dt><dd id="out-nim" class="font-semibold"></dd></div>
+                <div><dt class="text-gray-500">Rata-rata</dt><dd id="out-avg" class="font-semibold"></dd></div>
+                <div><dt class="text-gray-500">Nilai Huruf</dt><dd id="out-huruf" class="font-semibold"></dd></div>
+                <div><dt class="text-gray-500">Poin Nilai</dt><dd id="out-poin" class="font-semibold"></dd></div>
+            </dl>
+        </section>
+
+        <section class="mt-8">
+            <h2 class="text-lg font-semibold">Riwayat Perhitungan</h2>
+            <p id="history-empty" class="mt-2 text-sm text-gray-500">Belum ada perhitungan.</p>
+            <ul id="history" class="mt-2 space-y-2"></ul>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 py-6 text-center text-sm text-gray-300">
+        <p>&copy; 2026 Roy Sion Saputra Manalu. Pemrograman Web I &ndash; Proyek Akhir.</p>
+    </footer>
+
+    <script src="assets/js/menu.js"></script>
+    <script>
+        const DATA_SAYA = {
+            nama: 'Roy Sion Saputra Manalu',
+            nim: '2582016'
+        };
+
+        const CONTOH_DATA = [
+            { nama: 'Julius Tarigan', nim: '2582001', nilai: [95, 96, 96] },
+            { nama: DATA_SAYA.nama, nim: DATA_SAYA.nim, nilai: [88, 90, 85] }
+        ];
+
+        const skala = [
+            { min: 96, huruf: 'A',  poin: 4.00 },
+            { min: 90, huruf: 'A-', poin: 3.67 },
+            { min: 86, huruf: 'B+', poin: 3.33 },
+            { min: 80, huruf: 'B',  poin: 3.00 },
+            { min: 76, huruf: 'B-', poin: 2.67 },
+            { min: 70, huruf: 'C+', poin: 2.33 },
+            { min: 65, huruf: 'C',  poin: 2.00 },
+            { min: 60, huruf: 'C-', poin: 1.67 },
+            { min: 55, huruf: 'D+', poin: 1.33 },
+            { min: 50, huruf: 'D',  poin: 1.00 },
+            { min: 0,  huruf: 'F',  poin: 0.00 }
+        ];
+
+        const form = document.getElementById('grade-form');
+        const feedback = document.getElementById('feedback');
+        const result = document.getElementById('result');
+        const history = document.getElementById('history');
+        const historyEmpty = document.getElementById('history-empty');
+
+        function formatAngka(n) {
+            return n.toFixed(2).replace('.', ',');
+        }
+
+        function konversi(rataRata) {
+            const dibulatkan = Math.round(rataRata);
+            return skala.find(item => dibulatkan >= item.min);
+        }
+
+        function tampilPesan(teks, sukses) {
+            feedback.textContent = teks;
+            feedback.className = 'rounded-lg px-4 py-3 text-sm sm:col-span-2 ' +
+                (sukses ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800');
+        }
+
+        function isiDataDiri() {
+            document.getElementById('nama').value = DATA_SAYA.nama;
+            document.getElementById('nim').value = DATA_SAYA.nim;
+        }
+
+        function tambahRiwayat(nama, nim, rataRata, hasil) {
+            const li = document.createElement('li');
+            li.className = 'rounded-lg bg-white px-4 py-3 text-sm shadow-sm';
+            li.textContent = nama + ' (' + nim + ') \u2014 Rata-rata ' + formatAngka(rataRata) +
+                ', Nilai ' + hasil.huruf + ', Poin ' + hasil.poin.toFixed(2);
+            history.prepend(li);
+            historyEmpty.classList.add('hidden');
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const nama = document.getElementById('nama').value.trim();
+            const nim = document.getElementById('nim').value.trim();
+            const rawNilai = ['t1', 't2', 't3'].map(id => document.getElementById(id).value.trim());
+
+            if (nama === '' || nim === '' || rawNilai.some(v => v === '')) {
+                result.classList.add('hidden');
+                tampilPesan('Semua kolom wajib diisi.', false);
+                return;
+            }
+            if (!/^\d+$/.test(nim)) {
+                result.classList.add('hidden');
+                tampilPesan('NIM hanya boleh berisi angka.', false);
+                return;
+            }
+            const nilai = rawNilai.map(Number);
+            if (nilai.some(n => isNaN(n) || n < 0 || n > 100)) {
+                result.classList.add('hidden');
+                tampilPesan('Setiap nilai tugas harus berupa angka antara 0 dan 100.', false);
+                return;
+            }
+
+            const rataRata = (nilai[0] + nilai[1] + nilai[2]) / 3;
+            const hasil = konversi(rataRata);
+
+            document.getElementById('out-nama').textContent = nama;
+            document.getElementById('out-nim').textContent = nim;
+            document.getElementById('out-avg').textContent = formatAngka(rataRata);
+            document.getElementById('out-huruf').textContent = hasil.huruf;
+            document.getElementById('out-poin').textContent = hasil.poin.toFixed(2);
+            result.classList.remove('hidden');
+            tampilPesan('Perhitungan berhasil!', true);
+
+            tambahRiwayat(nama, nim, rataRata, hasil);
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            form.reset();
+            isiDataDiri();
+            result.classList.add('hidden');
+            feedback.className = 'hidden';
+            feedback.textContent = '';
+        });
+
+        isiDataDiri();
+        CONTOH_DATA.forEach((d) => {
+            const rata = (d.nilai[0] + d.nilai[1] + d.nilai[2]) / 3;
+            tambahRiwayat(d.nama, d.nim, rata, konversi(rata));
+        });
+    </script>
+</body>
+</html>

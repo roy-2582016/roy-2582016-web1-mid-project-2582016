@@ -3,34 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biodata - Roy Sion Saputra Manalu</title>    
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="description" content="Situs web pribadi Roy Sion Saputra Manalu, mahasiswa Sistem Informasi UNAI.">
+    <title>Roy Manalu | Beranda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <header>
-    <h1>Roy Sion Saputra Manalu</h1>
-</header>
+<body class="flex min-h-screen flex-col bg-slate-50 text-gray-800">
 
-<nav>
-    <a href="index.html">Home</a>
-    <a href="biodata.html">Biodata</a>
-    <a href="myHoliday.html">My Holiday</a>
-    <a href="contact.html">Contact Me</a>
-</nav>
+    <header class="sticky top-0 z-10 bg-white shadow">
+        <nav class="mx-auto flex max-w-5xl flex-wrap items-center justify-between px-6 py-4" aria-label="Navigasi utama">
+            <a href="index.html" class="text-xl font-bold text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Roy Manalu</a>
+            <button id="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false"
+                    class="rounded p-2 text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400 md:hidden">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <ul id="menu" class="hidden w-full flex-col gap-2 pt-4 text-gray-700 md:flex md:w-auto md:flex-row md:gap-6 md:pt-0">
+                <li><a href="index.html" class="font-semibold text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Beranda</a></li>
+                <li><a href="about.html" class="transition hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Tentang</a></li>
+                <li><a href="portfolio.html" class="transition hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Portofolio</a></li>
+                <li><a href="grade.html" class="transition hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Nilai</a></li>
+                <li><a href="registration.html" class="transition hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Registrasi</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <main>
-        <section class="hero">
-            <div class="hero-teks">
-                <h2>Hi, welcome to my site! :)</h2>
-                <p>Saya Roy Sion Saputra Manalu, mahasiswa yang tertarik di bidang web programming dan teknologi. Saat ini saya kuliah dan fokus belajar membuat website yang rapi dan responsif.</p>
-                <a class="tombol" href="biodata.html">Lihat Biodata</a>
+    <main class="flex-1">
+        <section class="mx-auto grid max-w-5xl items-center gap-8 px-6 py-16 md:grid-cols-2">
+            <div>
+                <p class="font-semibold text-blue-600">Halo, saya</p>
+                <h1 class="mt-2 text-3xl font-bold text-gray-900 sm:text-4xl">Roy Sion Saputra Manalu</h1>
+                <p class="mt-2 text-lg text-gray-600">Mahasiswa Sistem Informasi &amp; Calon Web Developer</p>
+                <p class="mt-4 text-gray-600">
+                    Saya kuliah di Universitas Advent Indonesia dan sedang belajar membuat website dan aplikasi.
+                    Saya tertarik pada pemrograman web dan mobile serta pengelolaan data.
+                    Situs ini berisi profil, karya, dan beberapa aplikasi kecil yang saya buat.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <a href="about.html"
+                       class="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white shadow transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2">Kenali Saya</a>
+                    <a href="portfolio.html"
+                       class="rounded-lg border border-blue-600 px-6 py-3 font-semibold text-blue-600 transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2">Lihat Portofolio</a>
+                </div>
             </div>
-               <img class="foto-profil" src="images/foto-diri.jpeg" alt="Foto profil Roy Sion Saputra Manalu">
+            <img src="assets/images/foto-roy.jpg" alt="Roy Sion Saputra Manalu"
+     class="mx-auto h-64 w-64 rounded-full object-cover shadow-lg">
+        </section>
+
+        <section class="bg-white py-14">
+            <div class="mx-auto max-w-5xl px-6">
+                <h2 class="text-2xl font-bold text-gray-900">Fokus &amp; Keterampilan</h2>
+                <p class="mt-2 text-gray-600">Hal-hal yang sedang saya pelajari.</p>
+                <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <article class="rounded-xl border border-gray-200 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                        <h3 class="font-semibold text-blue-600">Pengembangan Web</h3>
+                        <p class="mt-2 text-sm text-gray-600">HTML5, CSS3, Tailwind CSS, dan JavaScript untuk membuat halaman yang responsif.</p>
+                    </article>
+                    <article class="rounded-xl border border-gray-200 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                        <h3 class="font-semibold text-blue-600">Basis Data</h3>
+                        <p class="mt-2 text-sm text-gray-600">Dasar SQL dan pengelolaan basis data relasional.</p>
+                    </article>
+                    <article class="rounded-xl border border-gray-200 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:col-span-2 lg:col-span-1">
+                        <h3 class="font-semibold text-blue-600">Minat Profesional</h3>
+                        <p class="mt-2 text-sm text-gray-600">System Analyst, Software Developer, atau Web &amp; Mobile App Developer.</p>
+                    </article>
+                </div>
+            </div>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Roy Sion Saputra Manalu</p>
+    <footer class="bg-gray-900 py-6 text-center text-sm text-gray-300">
+        <p>&copy; 2026 Roy Sion Saputra Manalu. Pemrograman Web I &ndash; Proyek Akhir.</p>
     </footer>
+
+    <script src="assets/js/menu.js"></script>
 </body>
 </html>

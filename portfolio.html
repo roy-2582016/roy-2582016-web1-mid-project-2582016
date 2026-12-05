@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roy Manalu | Portofolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 text-gray-800">
+
+    <header class="sticky top-0 z-10 bg-white shadow">
+        <nav class="mx-auto flex max-w-5xl flex-wrap items-center justify-between px-6 py-4" aria-label="Navigasi utama">
+            <a href="index.html" class="text-xl font-bold text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Roy Manalu</a>
+            <button id="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false"
+                    class="rounded p-2 text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400 md:hidden">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <ul id="menu" class="hidden w-full flex-col gap-2 pt-4 text-gray-700 md:flex md:w-auto md:flex-row md:gap-6 md:pt-0">
+                <li><a href="index.html" class="transition hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Beranda</a></li>
+                <li><a href="about.html" class="transition hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Tentang</a></li>
+                <li><a href="portfolio.html" class="font-semibold text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Portofolio</a></li>
+                <li><a href="grade.html" class="transition hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Nilai</a></li>
+                <li><a href="registration.html" class="transition hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">Registrasi</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
+        <h1 class="text-3xl font-bold text-gray-900">Portofolio Proyek</h1>
+        <p class="mt-2 text-gray-600">Proyek yang saya kerjakan selama belajar Pemrograman Web I.</p>
+
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+
+            <article class="flex flex-col overflow-hidden rounded-xl bg-white shadow transition hover:-translate-y-1 hover:shadow-lg">
+                <img src="assets/images/situs-pribadi.png" alt="Tangkapan layar halaman beranda situs web pribadi Roy"
+     class="aspect-video w-full object-cover">
+                <div class="flex flex-1 flex-col p-5">
+                    <h2 class="text-lg font-semibold text-blue-600">Situs Web Pribadi Multi-Halaman (Tailwind CSS)</h2>
+                    <p class="mt-2 text-sm text-gray-600">Situs lima halaman untuk memperkenalkan diri dan menampilkan karya, dengan tampilan yang menyesuaikan layar ponsel dan komputer.</p>
+                    <p class="mt-3 text-sm"><span class="font-semibold">Teknologi:</span> HTML5, Tailwind CSS, JavaScript</p>
+                    <p class="mt-1 text-sm"><span class="font-semibold">Kontribusi:</span> Merancang dan membuat seluruh halaman secara mandiri.</p>
+                    <a href="https://github.com/roy-2582016" target="_blank" rel="noopener"
+                       class="mt-4 inline-block text-sm font-semibold text-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-400">Lihat di GitHub &rarr;</a>
+                </div>
+            </article>
+
+            <article class="flex flex-col overflow-hidden rounded-xl bg-white shadow transition hover:-translate-y-1 hover:shadow-lg">
+                <img src="assets/images/kalkulator-nilai.png" alt="Tangkapan layar formulir kalkulator nilai mahasiswa dengan riwayat perhitungan"
+     class="aspect-video w-full object-cover">
+                <div class="flex flex-1 flex-col p-5">
+                    <h2 class="text-lg font-semibold text-blue-600">Kalkulator Nilai Mahasiswa UNAI</h2>
+                    <p class="mt-2 text-sm text-gray-600">Aplikasi yang menghitung rata-rata tiga nilai tugas, lalu menampilkan nilai huruf dan poin sesuai standar UNAI.</p>
+                    <p class="mt-3 text-sm"><span class="font-semibold">Teknologi:</span> HTML5, Tailwind CSS, JavaScript DOM</p>
+                    <p class="mt-1 text-sm"><span class="font-semibold">Kontribusi:</span> Membuat logika hitung nilai, validasi input, dan riwayat perhitungan.</p>
+                    <a href="grade.html"
+                       class="mt-4 inline-block text-sm font-semibold text-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-400">Coba aplikasinya &rarr;</a>
+                </div>
+            </article>
+
+            <article class="flex flex-col overflow-hidden rounded-xl bg-white shadow transition hover:-translate-y-1 hover:shadow-lg">
+                <img src="assets/images/formulir-registrasi.png" alt="Tangkapan layar formulir registrasi dengan validasi JavaScript"
+     class="aspect-video w-full object-cover">
+                <div class="flex flex-1 flex-col p-5">
+                    <h2 class="text-lg font-semibold text-blue-600">Formulir Registrasi dengan Validasi JavaScript</h2>
+                    <p class="mt-2 text-sm text-gray-600">Formulir pendaftaran yang memeriksa setiap kolom dan menampilkan pesan kesalahan sebelum data diterima.</p>
+                    <p class="mt-3 text-sm"><span class="font-semibold">Teknologi:</span> HTML5, Tailwind CSS, JavaScript</p>
+                    <p class="mt-1 text-sm"><span class="font-semibold">Kontribusi:</span> Membuat aturan validasi dan pesan kesalahan untuk tiap kolom.</p>
+                    <a href="registration.html"
+                       class="mt-4 inline-block text-sm font-semibold text-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-400">Coba formulirnya &rarr;</a>
+                </div>
+            </article>
+
+            <article class="flex flex-col overflow-hidden rounded-xl bg-white shadow transition hover:-translate-y-1 hover:shadow-lg">
+                <img src="assets/images/about-me-responsive.png" alt="Tangkapan layar halaman Tentang Saya yang responsif di layar komputer dan ponsel"
+     class="aspect-video w-full object-cover">
+                <div class="flex flex-1 flex-col p-5">
+                    <h2 class="text-lg font-semibold text-blue-600">Halaman "Tentang Saya" Responsif</h2>
+                    <p class="mt-2 text-sm text-gray-600">Halaman perkenalan diri yang tampilannya menyesuaikan ukuran layar ponsel dan komputer.</p>
+<p class="mt-3 text-sm"><span class="font-semibold">Teknologi:</span> HTML5, Tailwind CSS</p>
+                    <p class="mt-1 text-sm"><span class="font-semibold">Kontribusi:</span> Membuat tampilan yang menyesuaikan layar ponsel dan komputer.</p>
+                    <a href="https://github.com/roy-2582016" target="_blank" rel="noopener"
+                       class="mt-4 inline-block text-sm font-semibold text-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-400">Lihat di GitHub &rarr;</a>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 py-6 text-center text-sm text-gray-300">
+        <p>&copy; 2026 Roy Sion Saputra Manalu. Pemrograman Web I &ndash; Proyek Akhir.</p>
+    </footer>
+
+    <script src="assets/js/menu.js"></script>
+</body>
+</html>
