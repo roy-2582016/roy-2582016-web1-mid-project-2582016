@@ -26,32 +26,32 @@
     </header>
 
     <main class="mx-auto w-full max-w-3xl flex-1 px-6 py-12">
-        <h1 class="text-3xl font-bold text-gray-900">Sistem Manajemen Nilai Siswa</h1>
+        <h1 class="text-3xl font-bold text-gray-900">Sistem Manajemen Nilai Siswa.</h1>
         <p class="mt-2 text-gray-600">Universitas Advent Indonesia &ndash; masukkan tiga nilai tugas (0&ndash;100) untuk menghitung nilai huruf dan poin nilai.</p>
 
         <form id="grade-form" novalidate class="mt-8 grid gap-4 rounded-xl bg-white p-6 shadow sm:grid-cols-2">
             <div class="sm:col-span-2">
-                <label for="nama" class="block text-sm font-medium">Nama Siswa</label>
+                <label for="nama" class="block text-sm font-medium">Nama Siswa.</label>
                 <input id="nama" type="text" value="Roy Sion Saputra Manalu" placeholder="Nama mahasiswa"
                        class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300">
             </div>
             <div class="sm:col-span-2">
-                <label for="nim" class="block text-sm font-medium">Nomor Mahasiswa (NIM)</label>
+                <label for="nim" class="block text-sm font-medium">Nomor Mahasiswa (NIM).</label>
                 <input id="nim" type="text" inputmode="numeric" value="2582016" placeholder="Contoh: 2582016"
                        class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300">
             </div>
             <div>
-                <label for="t1" class="block text-sm font-medium">Nilai Tugas 1</label>
+                <label for="t1" class="block text-sm font-medium">Nilai Tugas 1 pertama.</label>
                 <input id="t1" type="number" min="0" max="100" step="any"
                        class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300">
             </div>
             <div>
-                <label for="t2" class="block text-sm font-medium">Nilai Tugas 2</label>
+                <label for="t2" class="block text-sm font-medium">Nilai Tugas 2 kedua.</label>
                 <input id="t2" type="number" min="0" max="100" step="any"
                        class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300">
             </div>
             <div class="sm:col-span-2">
-                <label for="t3" class="block text-sm font-medium">Nilai Tugas 3</label>
+                <label for="t3" class="block text-sm font-medium">Nilai Tugas 3 ketiga.</label>
                 <input id="t3" type="number" min="0" max="100" step="any"
                        class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300">
             </div>
@@ -91,13 +91,13 @@
     <script src="assets/js/menu.js"></script>
     <script>
         const DATA_SAYA = {
-            nama: 'Roy Sion Saputra Manalu',
+            nama:'Roy Sion Saputra Manalu',
             nim: '2582016'
         };
 
         const CONTOH_DATA = [
-            { nama: 'Julius Tarigan', nim: '2582001', nilai: [95, 96, 96] },
-            { nama: DATA_SAYA.nama, nim: DATA_SAYA.nim, nilai: [88, 90, 85] }
+            { nama: 'Roy Hendry Karo Karo', nim: '2582001', nilai: [95, 96, 96] },
+            { nama: DATA_SAYA.nama, nim: DATA_SAYA.nim, nilai: [89, 92, 82] }
         ];
 
         const skala = [
